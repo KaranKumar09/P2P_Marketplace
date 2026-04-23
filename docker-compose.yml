@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    container_name: buyandsell-app
+    command: npm run dev -- --hostname 0.0.0.0
+    env_file:
+      - .env.local
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - app_node_modules:/app/node_modules
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXT_PUBLIC_URL=http://localhost:3000
+      - MONGODB_URL=mongodb://mongo:27017/buyandsell
+      - MONGODB_NAME=buyandsell
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: buyandsell-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+  app_node_modules:

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: buyandsell-config
+  namespace: buyandsell
+data:
+  PORT: "3000"
+  MONGODB_NAME: "buyandsell"
+  NEXTAUTH_URL: "http://MASTER_PUBLIC_IP:30080"
+  NEXT_PUBLIC_URL: "http://MASTER_PUBLIC_IP:30080"
